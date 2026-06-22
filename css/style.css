@@ -7,7 +7,7 @@
     --bg-card: #141008;
     --bg-elevated: #1a1510;
     --text-light: #e2d4b0;
-    --text-muted: #8a7a5a;
+    --text-muted: #baa477;
     --text-dim: #5c5040;
     --accent-gold: #c4850a;
     --accent-gold-light: #c9b98a;
@@ -138,7 +138,7 @@ h3 {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 14px 32px;
+    padding: 10px 32px;
     font-family: var(--font-heading);
     font-size: 0.85rem;
     font-weight: 600;
@@ -190,10 +190,8 @@ h3 {
     right: 0;
     z-index: 1000;
     height: var(--header-height);
-    /*background: rgba(11, 9, 5, 0.92);*/
     backdrop-filter: blur(5px);
     background: transparent;
-    /*border-bottom: 1px solid var(--border);*/
     transition: background var(--transition);
 }
 
@@ -358,14 +356,7 @@ h3 {
 
 .slide-overlay {
     position: absolute;
-    /*margin-top: var(--header-height);*/
     inset: 0;
-    /*background: linear-gradient(*/
-    /*  to bottom,*/
-    /*  rgba(11, 9, 5, 0.5) 0%,*/
-    /*  rgba(11, 9, 5, 0.3) 40%,*/
-    /*  rgba(11, 9, 5, 0.85) 100%*/
-    /*);*/
     background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
     url("../images/banner.jpg") center/cover no-repeat;;
 }
@@ -442,7 +433,7 @@ h3 {
 
 .slide-cta .btn {
     font-size: 1rem;
-    padding: 18px 48px;
+    /*padding: 18px 48px;*/
 }
 
 /* Slider controls */
@@ -495,27 +486,6 @@ h3 {
     background: var(--accent-gold);
     border-color: var(--accent-gold);
     box-shadow: 0 0 10px rgba(201, 168, 76, 0.4);
-}
-
-/* Slide backgrounds (CSS gradients as placeholders) */
-.slide:nth-child(1) .slide-bg {
-    background: linear-gradient(135deg, #1a1208 0%, #0b0905 50%, #2a1810 100%);
-}
-
-.slide:nth-child(2) .slide-bg {
-    background: linear-gradient(135deg, #0f0d08 0%, #1a1510 40%, #3a2018 100%);
-}
-
-.slide:nth-child(3) .slide-bg {
-    background: linear-gradient(135deg, #0b0905 0%, #1a1008 50%, #2a1a10 100%);
-}
-
-.slide-bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle at 30% 40%, rgba(201, 168, 76, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 70% 60%, rgba(139, 58, 42, 0.08) 0%, transparent 40%);
 }
 
 /* ===== About Section ===== */
@@ -628,7 +598,6 @@ h3 {
 .stages-header {
     text-align: center;
     margin-bottom: 64px;
-    /* opacity: 0; */
     transform: translateY(20px);
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
@@ -750,32 +719,32 @@ h3 {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #5a4a30;
+    color: var(--text-muted);
     opacity: 0.6;
 }
 
 .stage-1 {
-    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
     url("../images/stages/1.webp") center/cover no-repeat;
 }
 
 .stage-2 {
-    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
     url("../images/stages/2.webp") center/cover no-repeat;
 }
 
 .stage-3 {
-    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
     url("../images/stages/3.webp") center/cover no-repeat;
 }
 
 .stage-4 {
-    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
     url("../images/stages/4.webp") center/cover no-repeat;
 }
 
 .stage-5 {
-    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
     url("../images/stages/5.webp") center/cover no-repeat;
 }
 
@@ -804,7 +773,7 @@ h3 {
 }
 
 .stage-card__status--locked {
-    color: #5a4a30;
+    color: var(--accent-flame);
 }
 
 .stage-card__status--current {
@@ -853,7 +822,7 @@ h3 {
 }
 
 .stage-card--locked .stage-card__name {
-    color: #5a4a30;
+    color: #90774b;
 }
 
 .stage-card:not(.stage-card--locked) .stage-card__name {
@@ -1009,20 +978,22 @@ h3 {
     align-items: center;
     justify-content: center;
     padding: 16px;
-    /* opacity: 0; */
+     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
+    transition: opacity 0.4s ease, visibility 0.4s ease, background .4s ease;
 }
 
 .stage-modal.open {
     opacity: 1;
     visibility: visible;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
 }
 
 .stage-modal__backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.85);
+    background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(4px);
 }
 
@@ -1337,8 +1308,6 @@ h3 {
 .cta-section {
     padding: 80px 0;
     text-align: center;
-    /*background: radial-gradient(ellipse at center, rgba(139, 58, 42, 0.12) 0%, transparent 60%),*/
-var(--bg-dark);
     background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, .8)), url("../images/solaire.jpg") top/cover no-repeat;
     border-top: 1px solid var(--border);
 }
@@ -1363,8 +1332,9 @@ var(--bg-dark);
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: repeat(3, auto);
     gap: 40px;
+    justify-content: space-between;
     margin-bottom: 40px;
 }
 
@@ -1385,7 +1355,7 @@ var(--bg-dark);
 }
 
 .footer-links li {
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .footer-links a {
@@ -1616,7 +1586,7 @@ var(--bg-dark);
     }
 
     .slider-controls {
-        bottom: 24px;
+        bottom: 75px;
     }
 
     .auth-card {
@@ -1630,7 +1600,7 @@ var(--bg-dark);
     }
 
     .slide-cta .btn {
-        padding: 14px 32px;
+        /*padding: 14px 32px;*/
         font-size: 0.85rem;
     }
 }
@@ -1825,7 +1795,17 @@ var(--bg-dark);
 }
 
 .table-actions .btn {
-    min-width: 170px;
+    /*min-width: 170px;*/
+    padding: 10px 20px;
+
+}
+
+.sticky {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 999;
+    /*background-color: var(--bg-dark);*/
+    backdrop-filter: blur(5px);
 }
 
 td:last-child {
