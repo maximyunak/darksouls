@@ -724,32 +724,32 @@ h3 {
 }
 
 .stage-1 {
-    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, .9)),
     url("../images/stages/1.webp") center/cover no-repeat;
 }
 
 .stage-2 {
-    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, .9)),
     url("../images/stages/2.webp") center/cover no-repeat;
 }
 
 .stage-3 {
-    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, .9)),
     url("../images/stages/3.webp") center/cover no-repeat;
 }
 
 .stage-4 {
-    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, .9)),
     url("../images/stages/4.webp") center/cover no-repeat;
 }
 
 .stage-5 {
-    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, .9)),
     url("../images/stages/5.webp") center/cover no-repeat;
 }
 
 .stage-6 {
-    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 1)),
+    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, .9)),
     url("../images/stages/6.webp") center/cover no-repeat;
 }
 
@@ -1308,7 +1308,7 @@ h3 {
 .cta-section {
     padding: 80px 0;
     text-align: center;
-    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, .8)), url("../images/solaire.jpg") top/cover no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, .8)), url("../images/solaire.png") top/cover no-repeat;
     border-top: 1px solid var(--border);
 }
 
@@ -1586,7 +1586,7 @@ h3 {
     }
 
     .slider-controls {
-        bottom: 75px;
+        bottom: 85px;
     }
 
     .auth-card {
@@ -1600,7 +1600,6 @@ h3 {
     }
 
     .slide-cta .btn {
-        /*padding: 14px 32px;*/
         font-size: 0.85rem;
     }
 }
