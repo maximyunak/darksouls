@@ -9,7 +9,7 @@
     --text-light: #e2d4b0;
     --text-muted: #baa477;
     --text-dim: #5c5040;
-    --accent-gold: #c4850a;
+    --accent-gold: #ffa800;
     --accent-gold-light: #c9b98a;
     --accent-green: #7ab85a;
     --accent-green-border: #5a8a3a;
@@ -760,7 +760,7 @@ h3 {
     font-family: var(--font-body);
     font-size: 3rem;
     line-height: 1;
-    color: rgba(196, 133, 10, 0.3);
+    color: #90774b;
 }
 
 .stage-card__status {
@@ -1308,7 +1308,7 @@ h3 {
 .cta-section {
     padding: 80px 0;
     text-align: center;
-    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, .8)), url("../images/solaire.png") top/cover no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, 0.8), rgba(0, 0, 0, .8)), url("../images/cta.jpg") top/cover no-repeat;
     border-top: 1px solid var(--border);
 }
 
@@ -1953,5 +1953,12 @@ td:last-child {
         right: 20px;
         top: 20px;
         padding: 4px;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .section-subtitle {
+        text-align: left;
     }
 }
