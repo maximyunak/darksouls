@@ -16,10 +16,14 @@
         <li><a href="?page=home#stages" class="nav-link">Этапы</a></li>
         <li><a href="?page=home#faq" class="nav-link">FAQ</a></li>
       </ul>
-      <div class="nav-auth">
-        <a href="?page=login" class="btn btn-secondary">Вход</a>
-        <a href="?page=register" class="btn btn-primary">Регистрация</a>
-      </div>
+      <?php if (isset($_SESSION['user_id'])): ?>
+        <a href="?page=profile" class="btn">Профиль</a>
+      <?php else: ?>
+        <div class="nav-auth">
+          <a href="?page=login" class="btn btn-secondary">Вход</a>
+          <a href="?page=register" class="btn btn-primary">Регистрация</a>
+        </div>
+      <?php endif; ?>
     </nav>
   </div>
 </header>

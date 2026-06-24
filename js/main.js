@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBurgerMenu();
   initSlider();
   initAccordion();
+  // initStages();
 });
 
 function initBurgerMenu() {

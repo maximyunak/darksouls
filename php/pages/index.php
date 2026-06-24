@@ -1,13 +1,3 @@
-<?php
-
-$stagesData = $pdo->query("SELECT * FROM stages ORDER BY id")->fetchAll();
-
-foreach ($stagesData as &$stage) {
-    $stage['enemies'] = json_decode($stage['enemies'], true);
-}
-unset($stage);
-?>
-
 <section class="hero">
     <div class="slider">
 
@@ -114,32 +104,8 @@ unset($stage);
     </div>
 </section>
 
-<!-- Stages -->
-<section class="stages" id="stages">
-    <div class="stages-inner">
-        <div class="stages-header">
-            <p class="stages-label">Путешествие сквозь Лордран</p>
-            <h2 class="stages-heading">Этапы пути</h2>
-            <div class="stages-line"></div>
-        </div>
+<?php include __DIR__ . '/../components/stages.php'; ?>
 
-        <div class="stages-grid" id="stages-grid"></div>
-
-        <div class="stages-progress" id="stages-progress">
-            <div class="stages-progress__line"></div>
-            <div class="stages-progress__pips" id="stages-progress-pips"></div>
-            <div class="stages-progress__line"></div>
-            <p class="stages-progress__count" id="stages-progress-count"></p>
-        </div>
-    </div>
-</section>
-
-<!-- Stage Detail Modal -->
-<div class="stage-modal" id="stage-modal" aria-hidden="true">
-    <div class="stage-modal__dialog" id="stage-modal-dialog" role="dialog" aria-modal="true">
-        <!-- filled by JS -->
-    </div>
-</div>
 
 <!-- FAQ -->
 <section class="faq" id="faq">
@@ -450,6 +416,9 @@ unset($stage);
         closeStageModal();
         renderStages();
     }
+    document.addEventListener('DOMContentLoaded', () => {
+        initStages();
+    });
 
 
 </script>

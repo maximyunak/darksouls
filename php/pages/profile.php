@@ -1,3 +1,27 @@
+<?php
+$stmt = $pdo->prepare("
+    SELECT COUNT(DISTINCT us.stage_id) AS completed_stages
+    FROM user_stages us
+    WHERE us.user_id = ?
+");
+$stmt->execute([$_SESSION['user_id']]);
+$completedStages = $stmt->fetch()['completed_stages'];
+
+$user = $pdo->query("SELECT * FROM users WHERE id = {$_SESSION['user_id']}")->fetch();
+
+$stmt = $pdo->prepare("
+    SELECT *
+    FROM user_stages us
+    JOIN stickers s ON s.stage_id = us.stage_id
+    WHERE us.user_id = ?
+");
+
+$stmt->execute([$_SESSION['user_id']]);
+
+$stickers = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+?>
+
 <section class="profile-page">
     <div class="container">
 
@@ -10,16 +34,20 @@
 
             <div class="profile-info">
                 <span class="profile-rank">Избранный Нежить</span>
-                <h1 class="profile-name">Максим Юнак</h1>
+                <h1 class="profile-name">
+                    <?= $user['name'] ?>
+                </h1>
 
                 <div class="profile-meta">
-                    <p>Дата регистрации: 12.01.2026</p>
-                    <p>Email: example@mail.com</p>
+                    <p>Дата регистрации: <?= $user['created_at'] ?></p>
+                    <p>Email:
+                        <?= $user['email'] ?>
+                    </p>
                 </div>
             </div>
 
             <div class="edit-profile btn">
-                <a href="profile-edit.html"><img src="./images/edit.svg" alt="edit"></a>
+                <a href="?page=profile-edit"><img src="./images/edit.svg" alt="edit"></a>
             </div>
         </div>
 
@@ -27,12 +55,14 @@
 
 
             <div class="stat-item">
-                <span class="stat-number">4/6</span>
+                <span class="stat-number">
+                    <?= $completedStages ?>/6
+                </span>
                 <span class="stat-label">Этапов</span>
             </div>
 
             <div class="stat-item">
-                <span class="stat-number">12</span>
+                <span class="stat-number"><?= count($stickers) ?></span>
                 <span class="stat-label">Наград</span>
             </div>
         </div>
@@ -58,53 +88,15 @@
 
         <div class="awards-grid">
 
-            <div class="award-card">
+            <?php foreach ($stickers as $sticker): ?>
+                <div class="award-card">
 
-                <img src="./images/rewards/reward1.png" alt="">
-                <button class="btn btn-primary btn-full">
-                    Скачать
-                </button>
-            </div>
-
-            <div class="award-card">
-
-                <img src="./images/rewards/reward2.png" alt="">
-                <button class="btn btn-primary btn-full">
-                    Скачать
-                </button>
-            </div>
-
-            <div class="award-card">
-
-                <img src="./images/rewards/reward3.png" alt="">
-                <button class="btn btn-primary btn-full">
-                    Скачать
-                </button>
-            </div>
-
-            <div class="award-card">
-
-                <img src="./images/rewards/reward4.png" alt="">
-                <button class="btn btn-primary btn-full">
-                    Скачать
-                </button>
-            </div>
-
-            <div class="award-card">
-
-                <img src="./images/rewards/reward5.png" alt="">
-                <button class="btn btn-primary btn-full">
-                    Скачать
-                </button>
-            </div>
-
-            <div class="award-card">
-
-                <img src="./images/rewards/reward6.png" alt="">
-                <button class="btn btn-primary btn-full">
-                    Скачать
-                </button>
-            </div>
+                    <img src="./images/rewards/<?= $sticker['image_path'] ?>" alt="reward">
+                    <button class="btn btn-primary btn-full">
+                        Скачать
+                    </button>
+                </div>
+            <?php endforeach ?>
 
         </div>
 
