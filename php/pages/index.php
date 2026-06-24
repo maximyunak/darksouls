@@ -106,7 +106,6 @@
 
 <?php include __DIR__ . '/../components/stages.php'; ?>
 
-
 <!-- FAQ -->
 <section class="faq" id="faq">
     <div class="container">

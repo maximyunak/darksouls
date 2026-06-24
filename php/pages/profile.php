@@ -29,7 +29,8 @@ $stickers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 
             <div class="profile-avatar">
-                <img src="./images/solaire.webp" alt="avatar">
+                <img src="<?= !empty($user['avatar']) ? 'images/avatars/' . $user['avatar'] : './images/solaire.webp' ?>"
+                    alt="Аватар" class="profile-avatar-preview">
             </div>
 
             <div class="profile-info">
