@@ -32,7 +32,7 @@ $showFooter = !in_array($page, ["login", "register"], true);
 
 <body>
 
-  <!-- <?php include __DIR__ . '/php/components/header.php'; ?> -->
+  <?php include __DIR__ . '/php/components/header.php'; ?>
 
   <?php
   if (isset($pageFiles[$page])) {

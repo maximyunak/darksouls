@@ -15,9 +15,14 @@
         <li><a href="?page=home#about" class="nav-link">О игре</a></li>
         <li><a href="?page=home#stages" class="nav-link">Этапы</a></li>
         <li><a href="?page=home#faq" class="nav-link">FAQ</a></li>
+        <?php if ($USER["role"] === "admin"): ?>
+          <li><a href="?page=admin" class="nav-link">Админка</a></li>
+
+        <?php endif ?>
       </ul>
       <?php if (isset($_SESSION['user_id'])): ?>
         <a href="?page=profile" class="btn">Профиль</a>
+
       <?php else: ?>
         <div class="nav-auth">
           <a href="?page=login" class="btn btn-secondary">Вход</a>

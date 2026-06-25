@@ -15,7 +15,7 @@ if (isset($_POST["complete_stage"])) {
 
   $stmt = $pdo->prepare("INSERT INTO user_stages (user_id, stage_id) VALUES (?, ?)");
   $stmt->execute([$userId, $stageId]);
-
+  header("Location: ?page=profile");
 }
 ?>
 

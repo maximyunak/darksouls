@@ -5,12 +5,11 @@ if ($USER["role"] !== "admin") {
     exit;
 }
 
-// SELECT COUNT(DISTINCT us.stage_id) AS completed_stages
-//     FROM user_stages us
-//     WHERE us.user_id = ?
-
 $users = $pdo->query("SELECT u.id, u.name, u.email, 
-COUNT(DISTINCT us.stage_id) stages_count, COUNT(DISTINCT s.id) stickers_count FROM users u LEFT JOIN user_stages us on us.user_id = u.id 
+COUNT(DISTINCT us.stage_id) stages_count, 
+COUNT(DISTINCT s.id) stickers_count
+FROM users u 
+LEFT JOIN user_stages us on us.user_id = u.id 
 LEFT JOIN stickers s on s.stage_id = us.stage_id
 GROUP BY u.id")->fetchAll();
 
@@ -20,7 +19,7 @@ $stickers = $pdo->query("SELECT COUNT(*) AS totalStickers FROM stickers")->fetch
 
 $claimedStickers = $pdo->query("SELECT COUNT(*) AS claimedStickers FROM user_stages us LEFT JOIN stickers s ON us.stage_id = s.stage_id")->fetch()['claimedStickers'];
 
-$stickersAll = $pdo->query("SELECT * FROM stickers LEFT JOIN stages s on s.id = stickers.stage_id")->fetchAll();
+$stickersAll = $pdo->query("SELECT st.*, s.id as stage_id, s.name as stage_name FROM stickers st LEFT JOIN stages s on s.id = st.stage_id")->fetchAll();
 
 $countStages = $pdo->query("SELECT COUNT(s.id) count FROM stages s")->fetch()["count"];
 
@@ -76,7 +75,7 @@ $countStages = $pdo->query("SELECT COUNT(s.id) count FROM stages s")->fetch()["c
             <div class="admin-section-header sticky">
                 <h2>Управление наградами</h2>
 
-                <a href="?page=admin-edit-card&action=create" class="btn btn-primary">
+                <a href="?page=admin-edit-card" class="btn btn-primary">
                     Добавить награду
                 </a>
             </div>
@@ -103,11 +102,11 @@ $countStages = $pdo->query("SELECT COUNT(s.id) count FROM stages s")->fetch()["c
                                 </td>
 
 
-                                <td><?= $stage["name"] ?></td>
+                                <td><?= $stage["stage_name"] ?></td>
 
                                 <td>
                                     <div class="table-actions">
-                                        <a href="?page=admin-edit-card&action=edit&id=<?= $stage["id"] ?>"
+                                        <a href="?page=admin-edit-card&id=<?= $stage["id"] ?>"
                                             class="btn btn-secondary">Изменить</a>
                                         <button class="btn btn-primary">Удалить</button>
                                     </div>
