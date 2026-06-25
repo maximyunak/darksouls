@@ -5,13 +5,25 @@ if ($USER["role"] !== "admin") {
     exit;
 }
 
-$users = $pdo->query("SELECT * FROM users")->fetchAll();
+// SELECT COUNT(DISTINCT us.stage_id) AS completed_stages
+//     FROM user_stages us
+//     WHERE us.user_id = ?
+
+$users = $pdo->query("SELECT u.id, u.name, u.email, 
+COUNT(DISTINCT us.stage_id) stages_count, COUNT(DISTINCT s.id) stickers_count FROM users u LEFT JOIN user_stages us on us.user_id = u.id 
+LEFT JOIN stickers s on s.stage_id = us.stage_id
+GROUP BY u.id")->fetchAll();
 
 $rewards = $pdo->query("SELECT COUNT(*) AS total FROM user_stages")->fetch()['total'];
 
 $stickers = $pdo->query("SELECT COUNT(*) AS totalStickers FROM stickers")->fetch()['totalStickers'];
 
 $claimedStickers = $pdo->query("SELECT COUNT(*) AS claimedStickers FROM user_stages us LEFT JOIN stickers s ON us.stage_id = s.stage_id")->fetch()['claimedStickers'];
+
+$stickersAll = $pdo->query("SELECT * FROM stickers LEFT JOIN stages s on s.id = stickers.stage_id")->fetchAll();
+
+$countStages = $pdo->query("SELECT COUNT(s.id) count FROM stages s")->fetch()["count"];
+
 
 ?>
 
@@ -82,105 +94,27 @@ $claimedStickers = $pdo->query("SELECT COUNT(*) AS claimedStickers FROM user_sta
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>
-                                <img src="./images/rewards/reward1.png" alt="Северное Прибежище Нежити"
-                                    class="reward-thumb">
-                            </td>
+                        <?php foreach ($stickersAll as $stage): ?>
+
+                            <tr>
+                                <td>
+                                    <img src="./images/<?= $stage["image_path"] ? 'rewards/' . $stage["image_path"] : "solaire.webp" ?>"
+                                        alt="<?= $stage["name"] ?>" class="reward-thumb">
+                                </td>
 
 
-                            <td>Северное Прибежище Нежити</td>
+                                <td><?= $stage["name"] ?></td>
 
-                            <td>
-                                <div class="table-actions">
-                                    <a href="?page=admin-edit-card&action=edit&id=1"
-                                        class="btn btn-secondary">Изменить</a>
-                                    <button class="btn btn-primary">Удалить</button>
-                                </div>
-                            </td>
-                        </tr>
+                                <td>
+                                    <div class="table-actions">
+                                        <a href="?page=admin-edit-card&action=edit&id=<?= $stage["id"] ?>"
+                                            class="btn btn-secondary">Изменить</a>
+                                        <button class="btn btn-primary">Удалить</button>
+                                    </div>
+                                </td>
+                            </tr>
 
-                        <tr>
-                            <td>
-                                <img src="./images/rewards/reward2.png" alt="Город Нежити" class="reward-thumb">
-                            </td>
-
-
-                            <td>Город Нежити</td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button class="btn btn-secondary">Изменить</button>
-                                    <button class="btn btn-primary">Удалить</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <img src="./images/rewards/reward3.png" alt="Приход Нежити" class="reward-thumb">
-                            </td>
-
-
-                            <td>Приход Нежити</td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button class="btn btn-secondary">Изменить</button>
-                                    <button class="btn btn-primary">Удалить</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <img src="./images/rewards/reward4.png" alt="Крепость Сена" class="reward-thumb">
-                            </td>
-
-
-                            <td>Крепость Сена</td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button class="btn btn-secondary">Изменить</button>
-                                    <button class="btn btn-primary">Удалить</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <img src="./images/rewards/reward5.png" alt="Анор Лондо" class="reward-thumb">
-                            </td>
-
-
-                            <td>Анор Лондо</td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button class="btn btn-secondary">Изменить</button>
-                                    <button class="btn btn-primary">Удалить</button>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>
-                                <img src="./images/rewards/reward6.png" alt="Горнило Первого Пламени"
-                                    class="reward-thumb">
-                            </td>
-
-
-                            <td>Горнило Первого Пламени</td>
-
-                            <td>
-                                <div class="table-actions">
-                                    <button class="btn btn-secondary">Изменить</button>
-                                    <button class="btn btn-primary">Удалить</button>
-                                </div>
-                            </td>
-                        </tr>
-
+                        <?php endforeach; ?>
 
                     </tbody>
 
@@ -211,21 +145,23 @@ $claimedStickers = $pdo->query("SELECT COUNT(*) AS claimedStickers FROM user_sta
 
                     <tbody>
 
-                        <tr>
-                            <td>1</td>
-                            <td>ChosenUndead</td>
-                            <td>user@mail.com</td>
-                            <td>4/6</td>
-                            <td>12</td>
-                        </tr>
+                        <?php foreach ($users as $user): ?>
 
-                        <tr>
-                            <td>2</td>
-                            <td>LordranHero</td>
-                            <td>hero@mail.com</td>
-                            <td>2/6</td>
-                            <td>6</td>
-                        </tr>
+                            <tr>
+                                <td><?= $user["id"] ?></td>
+                                <td>
+                                    <?= $user["name"] ?>
+                                </td>
+                                <td><?= $user["email"] ?></td>
+                                <td><?= $user["stages_count"] . "/" . $countStages ?></td>
+                                <td>
+                                    <?= $user["stickers_count"] ?>
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+
 
                     </tbody>
 
