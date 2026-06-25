@@ -1,3 +1,14 @@
+<?php
+
+if ($USER["role"] !== "admin") {
+    header("Location: ?page=profile");
+    exit;
+}
+
+
+
+?>
+
 <main class="admin-page">
     <section class="admin-form-section">
 

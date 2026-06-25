@@ -1,3 +1,20 @@
+<?php
+
+if ($USER["role"] !== "admin") {
+    header("Location: ?page=profile");
+    exit;
+}
+
+$users = $pdo->query("SELECT * FROM users")->fetchAll();
+
+$rewards = $pdo->query("SELECT COUNT(*) AS total FROM user_stages")->fetch()['total'];
+
+$stickers = $pdo->query("SELECT COUNT(*) AS totalStickers FROM stickers")->fetch()['totalStickers'];
+
+$claimedStickers = $pdo->query("SELECT COUNT(*) AS claimedStickers FROM user_stages us LEFT JOIN stickers s ON us.stage_id = s.stage_id")->fetch()['claimedStickers'];
+
+?>
+
 <main class="admin-page">
 
     <div class="container">
@@ -12,22 +29,30 @@
         <div class="admin-stats">
 
             <div class="stat-item">
-                <span class="stat-number">124</span>
+                <span class="stat-number">
+                    <?= count($users) ?>
+                </span>
                 <span class="stat-label">Пользователей</span>
             </div>
 
             <div class="stat-item">
-                <span class="stat-number">18</span>
+                <span class="stat-number">
+                    <?= $stickers ?>
+                </span>
                 <span class="stat-label">Наград</span>
             </div>
 
             <div class="stat-item">
-                <span class="stat-number">357</span>
+                <span class="stat-number">
+                    <?= $claimedStickers ?>
+                </span>
                 <span class="stat-label">Получено наград</span>
             </div>
 
             <div class="stat-item">
-                <span class="stat-number">642</span>
+                <span class="stat-number">
+                    <?= $rewards ?>
+                </span>
                 <span class="stat-label">Пройдено этапов</span>
             </div>
 
@@ -39,9 +64,9 @@
             <div class="admin-section-header sticky">
                 <h2>Управление наградами</h2>
 
-                <button class="btn btn-primary">
+                <a href="?page=admin-edit-card&action=create" class="btn btn-primary">
                     Добавить награду
-                </button>
+                </a>
             </div>
 
             <div class="admin-table-wrapper">
@@ -68,7 +93,8 @@
 
                             <td>
                                 <div class="table-actions">
-                                    <button class="btn btn-secondary">Изменить</button>
+                                    <a href="?page=admin-edit-card&action=edit&id=1"
+                                        class="btn btn-secondary">Изменить</a>
                                     <button class="btn btn-primary">Удалить</button>
                                 </div>
                             </td>

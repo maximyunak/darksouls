@@ -1,5 +1,6 @@
 <?php session_start(); ?>
 <?php include __DIR__ . '/php/config/connect.php'; ?>
+<?php include __DIR__ . '/php/config/check_auth.php' ?>
 <?php
 
 $page = $_GET['page'] ?? 'home';

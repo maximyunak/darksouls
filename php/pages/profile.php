@@ -1,4 +1,10 @@
 <?php
+
+if (!$USER) {
+    header("Location: ?page=login");
+    exit;
+}
+
 $stmt = $pdo->prepare("
     SELECT COUNT(DISTINCT us.stage_id) AS completed_stages
     FROM user_stages us
@@ -19,6 +25,8 @@ $stmt = $pdo->prepare("
 $stmt->execute([$_SESSION['user_id']]);
 
 $stickers = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+
 
 ?>
 
