@@ -1,3 +1,33 @@
+<?php
+$stagesData = $pdo->query("SELECT * FROM stages ORDER BY id")->fetchAll();
+
+foreach ($stagesData as &$stage) {
+    $stage['enemies'] = json_decode($stage['enemies'], true) ?? [];
+}
+unset($stage);
+
+$completedStages = [];
+
+if ($USER) {
+    $completedStages = $pdo->query("SELECT * FROM user_stages WHERE user_id = " . $_SESSION['user_id'])->fetchAll();
+}
+
+if (isset($_POST["complete_stage"])) {
+    if (!$USER) {
+        header("Location: ?page=login");
+        exit;
+    }
+
+    $stageId = $_POST["stage_id"];
+    $userId = $_SESSION['user_id'];
+
+    $stmt = $pdo->prepare("INSERT INTO user_stages (user_id, stage_id) VALUES (?, ?)");
+    $stmt->execute([$userId, $stageId]);
+    header("Location: ?page=home#stages");
+}
+?>
+
+
 <section class="hero">
     <div class="slider">
 
@@ -104,7 +134,32 @@
     </div>
 </section>
 
-<?php include __DIR__ . '/../components/stages.php'; ?>
+<section class="stages" id="stages">
+    <div class="stages-inner">
+        <div class="stages-header">
+            <p class="stages-label">Путешествие сквозь Лордран</p>
+            <h2 class="stages-heading">Этапы пути</h2>
+            <div class="stages-line"></div>
+        </div>
+
+        <div class="stages-grid" id="stages-grid"></div>
+
+        <div class="stages-progress" id="stages-progress">
+            <div class="stages-progress__line"></div>
+            <div class="stages-progress__pips" id="stages-progress-pips"></div>
+            <div class="stages-progress__line"></div>
+            <p class="stages-progress__count" id="stages-progress-count"></p>
+        </div>
+    </div>
+</section>
+
+<!-- Stage Detail Modal -->
+<div class="stage-modal" id="stage-modal" aria-hidden="true">
+    <div class="stage-modal__dialog" id="stage-modal-dialog" role="dialog" aria-modal="true">
+        <!-- filled by JS -->
+    </div>
+</div>
+
 
 <!-- FAQ -->
 <section class="faq" id="faq">
@@ -200,6 +255,7 @@
     </div>
 </section>
 
+
 <script>
 
     const STAGES_DATA = <?= json_encode($stagesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
@@ -211,7 +267,10 @@
     };
 
     let stages = [];
+    const COMPLETED_STAGES = <?= json_encode($completedStages) ?>;
     let selectedStageId = null;
+    const completedIds = COMPLETED_STAGES.map(s => Number(s.stage_id));
+
 
     function initStages() {
         const grid = document.getElementById('stages-grid');
@@ -221,11 +280,28 @@
         renderStages();
     }
 
+    console.log('COMPLETED_STAGES:', COMPLETED_STAGES);
+
     function loadStages() {
-        return STAGES_DATA.map((s, i) => ({
-            ...s,
-            status: i === 0 ? 'current' : 'locked',
-        }));
+        const maxCompletedId = completedIds.length ? Math.max(...completedIds) : 0;
+
+        return STAGES_DATA.map((s) => {
+            const id = Number(s.id);
+
+            let status = 'locked';
+
+            if (completedIds.includes(id)) {
+                status = 'completed';
+            }
+            else if (id === maxCompletedId + 1) {
+                status = 'current';
+            }
+
+            return {
+                ...s,
+                status
+            };
+        });
     }
 
     function renderDifficultyPips(count) {
@@ -371,7 +447,10 @@
           </div>
           ${stage.status === 'current'
                 ? `
-            <button class="stage-modal__complete" id="stage-complete-btn">ЗАВЕРШИТЬ ЭТАП</button>
+            <form method="post">
+              <input type="hidden" name="stage_id" value="${stage.id}">
+              <button name='complete_stage' type='submit' class="stage-modal__complete" id="stage-complete-btn">ЗАВЕРШИТЬ ЭТАП</button>
+            </form>
           `
                 : stage.status === 'completed'
                     ? `
@@ -392,7 +471,6 @@
             .getElementById('stage-modal-dialog')
             ?.addEventListener('click', (e) => e.stopPropagation());
         document.getElementById('stage-modal')?.addEventListener('click', closeStageModal);
-        document.getElementById('stage-complete-btn')?.addEventListener('click', () => completeStage(id));
     }
 
     function closeStageModal() {
@@ -403,18 +481,6 @@
         selectedStageId = null;
     }
 
-    function completeStage(id) {
-        const index = stages.findIndex((s) => s.id === id);
-        if (index === -1 || stages[index].status !== 'current') return;
-
-        stages[index].status = 'completed';
-        if (stages[index + 1]) {
-            stages[index + 1].status = 'current';
-        }
-
-        closeStageModal();
-        renderStages();
-    }
     document.addEventListener('DOMContentLoaded', () => {
         initStages();
     });

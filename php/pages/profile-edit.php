@@ -6,14 +6,13 @@ if (isset($_POST['edit'])) {
 
     $name = $_POST['name'];
 
-    // обновляем имя
+
     $stmt = $pdo->prepare("UPDATE users SET name = :name WHERE id = :id");
     $stmt->execute([
         'name' => $name,
         'id' => $_SESSION['user_id']
     ]);
 
-    // обработка аватарки
     if (!empty($_FILES['avatar']['name'])) {
 
         $file = $_FILES['avatar'];

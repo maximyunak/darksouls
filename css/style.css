@@ -1974,7 +1974,14 @@ td:last-child {
   position: absolute;
   top: 40px;
   right: 40px;
+  display: flex;
+  align-items: center;
   padding: 8px;
+}
+.edit-profile button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
 }
 
 @media (max-width: 475px) {

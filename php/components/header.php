@@ -15,7 +15,7 @@
         <li><a href="?page=home#about" class="nav-link">О игре</a></li>
         <li><a href="?page=home#stages" class="nav-link">Этапы</a></li>
         <li><a href="?page=home#faq" class="nav-link">FAQ</a></li>
-        <?php if ($USER["role"] === "admin"): ?>
+        <?php if ($USER && $USER["role"] === "admin"): ?>
           <li><a href="?page=admin" class="nav-link">Админка</a></li>
 
         <?php endif ?>

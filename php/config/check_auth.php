@@ -9,3 +9,9 @@ if (isset($_SESSION["user_id"])) {
     unset($_SESSION['uid']);
   }
 }
+
+if (isset($_POST["logout"])) {
+  session_unset();
+
+  exit(header("Location: ?page=login"));
+}
